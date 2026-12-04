@@ -42,10 +42,10 @@ Step-level trust monitor that scores every step of an AI agent's reasoning–act
 |---|------|-------|
 | U1 | Wrote the 13 agent traces (T01–T13) across tasks such as inventory, refunds, fares, loan EMI, weather and shipment tracking: 4 correct runs and 9 with a planted failure (fabricated citation, ignored tool error, PII leak, wrong number, skipped check) | `official/data/traces/` |
 | U2 | Answer key with the first unreliable step for each trace; held out T08, T09, T10 and T12 so they were never used for tuning | `official/data/labels.json` |
-| U3 | Trace schema and validator so every trace is checked before evaluation | `official/schema/`, `official/validate.py` |
+| U3 | Schema and validator for the official 13-trace set, so every official trace is checked before evaluation | `official/schema/`, `official/validate.py` |
 | U4 | Policy rules P01–P06 (forbidden tools, PII including +91 phone numbers and 12-digit ID numbers, write-without-confirmation) and the intervention table (risk band × dominant signal → action) | `official/rules/` |
 | U5 | Converter from the official trace format to the monitor's input format | `tools/convert_traces.py` |
-| U6 | Official 13-trace evaluation: baseline vs TRACE, `evaluate.py` defaults to the official set | `results_official.json` |
+| U6 | Ran the official 13-trace evaluation (baseline vs TRACE) with Sara's `evaluate.py`, and made the official set its default | `results_official.json` |
 | U7 | Results report generated from the evaluation output (no hand-typed numbers), with every miss, false alarm and its reason | `report/RESULTS.md`, `report/summarize_results.py` |
 | U8 | Interactive dashboard to inspect each run step by step, plus the limitations, related work and demo Q&A write-ups | `report/build_ui.py`, `report/trace_dashboard.html`, `official/LIMITATIONS.md`, `official/docs/` |
 
