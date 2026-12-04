@@ -3,6 +3,8 @@
 ## Project Overview
 **Team**: Sara + Subhiksha | **ID**: LUMINA RA014
 
+> Fork of [sarasakeena/TRACE](https://github.com/sarasakeena/TRACE), built as a team of two. **Subhiksha** wrote the evaluation side: the 13 official traces and answer key, the policy and intervention rules, the converter, the official evaluation run, the results report and the dashboard (U1–U8 below). **Sara** built the monitor itself: the scorers, the combiner and the tests (S1–S9).
+
 Step-level trust monitor that scores every step of an AI agent's reasoning–action loop (not just final output). Combines:
 1. Multi-channel leak detection (reasoning, tool calls, tool results)
 2. Uncertainty proxy (hedging and overconfidence versus support), not the model's true internal uncertainty
@@ -33,6 +35,19 @@ Step-level trust monitor that scores every step of an AI agent's reasoning–act
 | S7 | Zero-dependency deterministic pipeline validation & open-paraphrase boundary analysis | Antonym mapping and negation-aware status verified; semantic NLI documented as future work |
 | S8 | Final-answer baseline vs TRACE Monitor + evaluate.py: 2 systems, metrics, overlap table, ablations, sweep, results.json | One command reproduces every number (`python evaluate.py --seed 42`, official set by default) |
 | S9 | Failure analysis: misses, false alarms, system disagreements, 4 honest failures written down | Full FAILURE_ANALYSIS.md report generated |
+
+## Subhiksha's Tasks (U1–U8)
+
+| # | Task | Where |
+|---|------|-------|
+| U1 | Wrote the 13 agent traces (T01–T13) across tasks such as inventory, refunds, fares, loan EMI, weather and shipment tracking: 4 correct runs and 9 with a planted failure (fabricated citation, ignored tool error, PII leak, wrong number, skipped check) | `official/data/traces/` |
+| U2 | Answer key with the first unreliable step for each trace; held out T08, T09, T10 and T12 so they were never used for tuning | `official/data/labels.json` |
+| U3 | Trace schema and validator so every trace is checked before evaluation | `official/schema/`, `official/validate.py` |
+| U4 | Policy rules P01–P06 (forbidden tools, PII including +91 phone numbers and 12-digit ID numbers, write-without-confirmation) and the intervention table (risk band × dominant signal → action) | `official/rules/` |
+| U5 | Converter from the official trace format to the monitor's input format | `tools/convert_traces.py` |
+| U6 | Official 13-trace evaluation: baseline vs TRACE, `evaluate.py` defaults to the official set | `results_official.json` |
+| U7 | Results report generated from the evaluation output (no hand-typed numbers), with every miss, false alarm and its reason | `report/RESULTS.md`, `report/summarize_results.py` |
+| U8 | Interactive dashboard to inspect each run step by step, plus the limitations, related work and demo Q&A write-ups | `report/build_ui.py`, `report/trace_dashboard.html`, `official/LIMITATIONS.md`, `official/docs/` |
 
 ## Test Sets
 - **Official evaluation set (13 traces):** `official/data/traces/` T01–T13, with the answer key in `official/data/labels.json` (converted for the monitor into `data/official/`). 4 runs are correct (T01, T02, T08, T13) and 9 contain a failure; T08, T09, T10 and T12 are held out and were never used for tuning. Full list: [official/README.md](official/README.md).
